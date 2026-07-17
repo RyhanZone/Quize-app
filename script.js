@@ -2090,88 +2090,34 @@ setTimeout(function() {
 }, 500);
 
 
+// Theme switching is now handled entirely through CSS custom properties.
+// Toggling the `data-theme` attribute on <body> flips every color token
+// defined in style.css (:root and body[data-theme="light"]), so all
+// elements transition together instead of being set one-by-one from JS.
 function lightthem() {
-     
-    togglebtn.style.justifyContent = "end";
-    body.style.backgroundColor = '#f5f7fa';
-    document.querySelector('.top-right').style.color = '#333';
-    const rightChilds = document.querySelectorAll('.right-child');
-    rightChilds.forEach(child => {
-      child.style.backgroundColor = '#e9f0f9';
-      child.style.color = '#333';
-      child.querySelector('i').style.color = '#4a7bff';
-    });
-
-    let heading = document.querySelectorAll('.parents1 .bottom .left h1');
-    heading.forEach(child => {
-      child.style.color = '#2c3e50'
-    });
-    document.querySelector('.parents1 .bottom .left p').style.color = '#555';
-    document.querySelector('.parents2-bottom-left h1').style.color = '#2c3e50';
-    document.querySelector('.parents2-bottom-left p').style.color = '#555';
-
-   
-    const sections = document.querySelectorAll('.section');
-    sections.forEach(section => {
-      section.style.backgroundColor = '#ffffff';
-      section.style.color = '#333';
-      section.style.border = '1px solid #e0e0e0';
-      section.querySelector('div').style.backgroundColor = '#e9f0f9';
-      section.querySelector('div').style.color = '#4a7bff';
-    });
-
-    
-    document.querySelector('.button').style.backgroundColor = '#4a7bff';
-
-   
-    document.querySelector('.prograss-parent').style.backgroundColor = '#e0e0e0';
-    document.querySelector('.prograss-child').style.backgroundColor = '#4a7bff';
-
-    
-    document.querySelector('.result-box').style.backgroundColor = '#ffffff';
-    document.querySelector('.result-box').style.color = '#333';
-    document.querySelector('.result-box button').style.backgroundColor = '#4a7bff';
-
-    
-    togglebtn.style.backgroundColor = '#d0d7e3';
+    body.setAttribute('data-theme', 'light');
+    togglebtn.style.justifyContent = 'flex-end';
 }
+
 function darkthem() {
-  togglebtn.style.justifyContent = "start";
-    body.style.backgroundColor = '#313E51';
-    document.querySelector('.top').style.backgroundColor = '';
-    document.querySelector('.top').style.borderBottom = '';
-    document.querySelector('.top-right').style.color = 'white';
-    const rightChilds = document.querySelectorAll('.right-child');
-    rightChilds.forEach(child => {
-      child.style.backgroundColor = '#3C4D67';
-      child.style.color = 'white';
-      child.querySelector('i').style.color = 'white';
-    });
-     let heading = document.querySelectorAll('.parents1 .bottom .left h1');
-    heading.forEach(child => {
-      child.style.color = 'white'
-    });
-    document.querySelector('.parents1 .bottom .left p').style.color = 'white';
-    document.querySelector('.parents2-bottom-left h1').style.color = 'white';
-    document.querySelector('.parents2-bottom-left p').style.color = 'gainsboro';
-    const sections = document.querySelectorAll('.section');
-    sections.forEach(section => {
-      section.style.backgroundColor = '#3C4D67';
-      section.style.color = 'white';
-      section.style.border = '';
-      section.querySelector('div').style.backgroundColor = '#F6F5FD';
-      section.querySelector('div').style.color = '#3C4D67';
-    });
-    document.querySelector('.button').style.backgroundColor = '#A629F5';
-    document.querySelector('.prograss-parent').style.backgroundColor = 'gray';
-    document.querySelector('.prograss-child').style.backgroundColor = '#A629F5';
-    document.querySelector('.result-box').style.backgroundColor = '#1e1e2f';
-    document.querySelector('.result-box').style.color = '#fff';
-    document.querySelector('.result-box button').style.backgroundColor = '#4caf50';
-    togglebtn.style.backgroundColor = '#2458a7';
+    body.removeAttribute('data-theme');
+    togglebtn.style.justifyContent = 'flex-start';
 }
 
-
+// ==========================================================================
+// Question-change animation
+// Re-triggers the `.question-enter` CSS animation on the answer panel every
+// time a new question/options set is rendered, so the swap always has a
+// small fade + slide-up moment instead of popping in instantly.
+// ==========================================================================
+function playQuestionAnimation() {
+  const panel = document.getElementsByClassName('parents2-bottom')[0];
+  if (!panel) return;
+  panel.classList.remove('question-enter');
+  // Force reflow so the animation can replay even if the class never left.
+  void panel.offsetWidth;
+  panel.classList.add('question-enter');
+}
 
 function togglefunction() {
   optionaPARENTS.style.backgroundColor = "";
@@ -2192,12 +2138,10 @@ function togglefunction() {
 optionaPARENTS.addEventListener("click", function () {
   if(count == 0) {
     resetOptionBackgrounds();
-    if(togglecount == 0) {
-      optionaPARENTS.style.backgroundColor = "#A629F5";
-    }
-    else{
-      optionaPARENTS.style.backgroundColor = "#dcaef8ff";
-    }
+    optionaPARENTS.style.backgroundColor = "var(--accent)";
+    optionaPARENTS.classList.remove('section-flash');
+    void optionaPARENTS.offsetWidth;
+    optionaPARENTS.classList.add('section-flash');
     count++;
     optionAcount++;
   }
@@ -2209,7 +2153,10 @@ optionaPARENTS.addEventListener("click", function () {
 optionbPARENTS.addEventListener("click", function () {
   if(count == 0) {
     resetOptionBackgrounds();
-    optionbPARENTS.style.backgroundColor = "#A629F5";
+    optionbPARENTS.style.backgroundColor = "var(--accent)";
+    optionbPARENTS.classList.remove('section-flash');
+    void optionbPARENTS.offsetWidth;
+    optionbPARENTS.classList.add('section-flash');
     count++;
     optionBcount++;
   }
@@ -2221,7 +2168,10 @@ optionbPARENTS.addEventListener("click", function () {
 optioncPARENTS.addEventListener("click", function () {
   if(count == 0) {
     resetOptionBackgrounds();
-    optioncPARENTS.style.backgroundColor = "#A629F5";
+    optioncPARENTS.style.backgroundColor = "var(--accent)";
+    optioncPARENTS.classList.remove('section-flash');
+    void optioncPARENTS.offsetWidth;
+    optioncPARENTS.classList.add('section-flash');
     count++;
     optionCcount++;
   }
@@ -2233,7 +2183,10 @@ optioncPARENTS.addEventListener("click", function () {
 optiondPARENTS.addEventListener("click", function () {
   if(count == 0) {
     resetOptionBackgrounds();
-    optiondPARENTS.style.backgroundColor = "#A629F5";
+    optiondPARENTS.style.backgroundColor = "var(--accent)";
+    optiondPARENTS.classList.remove('section-flash');
+    void optiondPARENTS.offsetWidth;
+    optiondPARENTS.classList.add('section-flash');
     count++;
     optionDcount++;
   }
@@ -2291,6 +2244,7 @@ function htmlaction() {
   optionB.innerText=myobject[0].options[1];
   optionC.innerText=myobject[0].options[2];
   optionD.innerText=myobject[0].options[3];
+  playQuestionAnimation();
   answer.push(myobject[0].answer);
   parent1.style.display = 'none';
   parent2.style.display = 'flex';
@@ -2316,6 +2270,7 @@ function cssaction() {
   optionB.innerText=myobject[0].options[1];
   optionC.innerText=myobject[0].options[2];
   optionD.innerText=myobject[0].options[3];
+  playQuestionAnimation();
   answer.push(myobject[0].answer);
   parent1.style.display = 'none';
   parent2.style.display = 'flex';
@@ -2343,6 +2298,7 @@ function jsaction() {
   optionB.innerText=myobject[0].options[1];
   optionC.innerText=myobject[0].options[2];
   optionD.innerText=myobject[0].options[3];
+  playQuestionAnimation();
   answer.push(myobject[0].answer);
   parent1.style.display = 'none';
   parent2.style.display = 'flex';
@@ -2370,6 +2326,7 @@ function scssaction() {
   optionB.innerText=myobject[0].options[1];
   optionC.innerText=myobject[0].options[2];
   optionD.innerText=myobject[0].options[3];
+  playQuestionAnimation();
   answer.push(myobject[0].answer);
   parent1.style.display = 'none';
   parent2.style.display = 'flex';
@@ -2382,17 +2339,12 @@ function scssaction() {
 
 
 function resetOptionBackgrounds() {
-   if (togglecount == 0) {
+    // Clearing the inline background lets the theme-aware `.section` rule
+    // in style.css show through again, in either light or dark mode.
     optionaPARENTS.style.backgroundColor = "";
     optionbPARENTS.style.backgroundColor = "";
     optioncPARENTS.style.backgroundColor = "";
     optiondPARENTS.style.backgroundColor = "";
-  } else {
-    optionaPARENTS.style.backgroundColor = "#ffffff"; 
-    optionbPARENTS.style.backgroundColor = "#ffffff";
-    optioncPARENTS.style.backgroundColor = "#ffffff";
-    optiondPARENTS.style.backgroundColor = "#ffffff";
-  }
     count = 0;
     optionAcount = 0;
     optionBcount = 0;
@@ -2427,6 +2379,7 @@ function submitbtnfunction() {
   optionB.innerText = rendomObject[0].options[1];
   optionC.innerText = rendomObject[0].options[2];
   optionD.innerText = rendomObject[0].options[3];
+  playQuestionAnimation();
   answer.length = 0;
   answer.push(rendomObject[0].answer);
   tenofcount++;
@@ -2453,6 +2406,7 @@ function submitbtnfunction() {
   optionB.innerText = rendomObject[0].options[1];
   optionC.innerText = rendomObject[0].options[2];
   optionD.innerText = rendomObject[0].options[3];
+  playQuestionAnimation();
   answer.length = 0;
   answer.push(rendomObject[0].answer);
   tenofcount++;
@@ -2479,6 +2433,7 @@ function submitbtnfunction() {
   optionB.innerText = rendomObject[0].options[1];
   optionC.innerText = rendomObject[0].options[2];
   optionD.innerText = rendomObject[0].options[3];
+  playQuestionAnimation();
   answer.length = 0;
   answer.push(rendomObject[0].answer);
   tenofcount++;
@@ -2506,6 +2461,7 @@ function submitbtnfunction() {
   optionB.innerText = rendomObject[0].options[1];
   optionC.innerText = rendomObject[0].options[2];
   optionD.innerText = rendomObject[0].options[3];
+  playQuestionAnimation();
   answer.length = 0;
   answer.push(rendomObject[0].answer);
   tenofcount++;
